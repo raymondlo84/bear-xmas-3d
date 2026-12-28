@@ -38,6 +38,7 @@ the 1.25M-splat light scene (70 MB) stays in-repo as a fast fallback via
 - `JOB.md` — the full job manifest: every stage, every gate, every number.
 - `REPLICATE.md` — step-by-step reproduction from a video URL.
 - `VERSIONS.md` — artifact lineage and toolchain versions.
+- `DEMO_NOTES.md` — demo-site architecture, change log, and do-not-regress traps (read before touching `docs/`).
 
 ## Pipeline at a glance
 

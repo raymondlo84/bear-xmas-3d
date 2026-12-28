@@ -27,6 +27,20 @@ frames verified free of codec damage. Both versions kept (v1 untouched).
 | viewer (deliver/) | stock antimatter15 viewer + scene cameras (make_cameras.py, 333 cams, focal 834.824 @3840×2160) |
 | viewer_capture/ | stock + cameras + translation-aware `runSort` skip-guard (capture-only; deliver/ untouched) |
 
+## demo-site family (raymondlo84.github.io/bear-xmas-3d)
+
+| Version | What | Commit |
+|---|---|---|
+| demo-v1 | First live demo: landing + viewer, light 70 MB scene default | c976dcc |
+| demo-v2 | Full master default via release asset (browser fetch fails — no CORS) | 83c8765 |
+| demo-v3 | Full master as 3 in-repo chunks, Blob-concat loader (iOS Safari memory kill) | bc3c995 |
+| demo-v4 | Sequential streaming loader (iOS fix); latent pull-shape stall | 1f06cb8 |
+| demo-v5 | Always-terminate pull shape; chromium e2e green | 7585d2b |
+| demo-v6 | + Play/Reset flythrough controls (ported from video-to-3dgs) | 0259756 |
+
+Architecture, change log, and do-not-regress traps: `DEMO_NOTES.md`.
+Release `scene-v1` = single-file 200 MB master (curl/wget download).
+
 ## Toolchain
 
 - COLMAP **3.11.1** (never 4.x — the 4.2.1 conda build's incremental pipeline
