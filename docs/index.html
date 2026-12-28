@@ -109,9 +109,12 @@
   </p>
 
   <footer>
-    Demo scene: 1.25M-splat light export (70 MB) served straight from this repo — the same
-    antimatter15 WebGL viewer used for the flythrough capture, with a translation-aware
-    sort-skip patch. The 3.57M-splat master lives on the reconstruction host.
+    Demo loads the full 3.57M-splat master (200 MB) by default — hosted as a
+    GitHub Release asset (<code>scene-v1</code>) so the repo stays lean; the
+    first load takes a few minutes, then everything runs in your browser. The
+    1.25M-splat light scene (70 MB) ships in-repo as a fast fallback: append
+    <code>?url=scene_web_1250000.ply</code>. Same antimatter15 WebGL viewer
+    used for the flythrough capture, with a translation-aware sort-skip patch.
     Viewer by Kevin Kwok (<a href="https://twitter.com/antimatter15">@antimatter15</a>,
     <a href="https://github.com/antimatter15/splat">source</a>).
     Reconstructed with COLMAP 3.11.1 + Brush 3DGS on an NVIDIA GB10.

@@ -12,12 +12,14 @@ headlessly from that same viewer.
 
 | Artifact | Link |
 |---|---|
-| 🕹️ **Live 3D demo** — GitHub Pages (1.25M-splat light scene, runs in-browser) | https://raymondlo84.github.io/bear-xmas-3d/ |
+| 🕹️ **Live 3D demo** — GitHub Pages (full 3.57M-splat scene by default, runs in-browser) | https://raymondlo84.github.io/bear-xmas-3d/ |
 | ▶ Flythrough video (1080p master, YouTube) | _YouTube link coming — upload in progress_ |
 
 *The demo page runs the same depth-sorted viewer used for the flythrough
-capture, serving the 1.25M-splat phone-friendly scene (70 MB) so it loads
-anywhere; the 3.57M-splat master stays on the reconstruction host.*
+capture, loading the full 3.57M-splat master (200 MB, hosted as a GitHub
+Release asset — first load takes a few minutes) by default; the 1.25M-splat
+light scene (70 MB) stays in-repo as a fast fallback via
+`?url=scene_web_1250000.ply`.*
 
 ## What's in the box
 
@@ -29,7 +31,7 @@ anywhere; the 3.57M-splat master stays on the reconstruction host.*
   viewer + 333 scene cameras + a one-hunk patch making the worker's sort-skip
   guard translation-aware (the stock guard is rotation-only — see
   REPLICATE.md §5).
-- `docs/` — the live demo page (GitHub Pages): stock viewer + light 1.25M-splat scene.
+- `docs/` — the live demo page (GitHub Pages): stock viewer + light 1.25M-splat scene as fast fallback (default scene = full 3.57M master, served from the `scene-v1` release asset).
 - `qa/` — evidence images: 3-way source|cupy|webgl comparison at the bear pose
   and z-buffered bear renders from the drift check.
 - `JOB.md` — the full job manifest: every stage, every gate, every number.

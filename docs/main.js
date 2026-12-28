@@ -764,7 +764,7 @@ async function main() {
         carousel = false;
     } catch (err) {}
     const url = new URL(
-        params.get("url") || "scene_web_1250000.ply",
+        params.get("url") || "https://github.com/raymondlo84/bear-xmas-3d/releases/download/scene-v1/scene_web.ply",
         location.href,
     );
     const req = await fetch(url, {
