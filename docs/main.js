@@ -798,30 +798,40 @@ async function main() {
                     h.toLowerCase() === "content-length" ? String(TOTAL) : null,
             },
             body: new ReadableStream({
+                // Every pull() ends in enqueue/close/error — never resolves
+                // empty. (An earlier shape could resolve pull() without
+                // enqueueing at chunk boundaries, relying on the stream
+                // re-pulling; restructured to the standard always-terminate
+                // form after that stalled the chromium e2e.)
                 async pull(controller) {
-                    while (!curReader) {
-                        if (ci >= CHUNKS.length) {
-                            controller.close();
-                            return;
+                    while (true) {
+                        if (!curReader) {
+                            if (ci >= CHUNKS.length) {
+                                controller.close();
+                                return;
+                            }
+                            const u = CHUNKS[ci++];
+                            const r = await fetch(new URL(u, location.href), {
+                                credentials: "omit",
+                            });
+                            if (r.status != 200) {
+                                controller.error(
+                                    new Error(
+                                        r.status + " Unable to load " + u,
+                                    ),
+                                );
+                                return;
+                            }
+                            curReader = r.body.getReader();
                         }
-                        const u = CHUNKS[ci++];
-                        const r = await fetch(new URL(u, location.href), {
-                            credentials: "omit",
-                        });
-                        if (r.status != 200) {
-                            controller.error(
-                                new Error(r.status + " Unable to load " + u),
-                            );
-                            return;
+                        const { done, value } = await curReader.read();
+                        if (done) {
+                            curReader = null; // next iteration: next chunk
+                            continue;
                         }
-                        curReader = r.body.getReader();
+                        controller.enqueue(value);
+                        return; // one value per pull = consumer backpressure
                     }
-                    const { done, value } = await curReader.read();
-                    if (done) {
-                        curReader = null; // next pull() opens the next chunk
-                        return;
-                    }
-                    controller.enqueue(value);
                 },
             }),
         };
