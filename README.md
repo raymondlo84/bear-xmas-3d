@@ -10,15 +10,14 @@ headlessly from that same viewer.
 
 ## Results
 
-| Artifact | Link (GB10 tailnet) |
+| Artifact | Link |
 |---|---|
-| Flythrough v2 — 1080p master (193 MB, h264 crf 17) | http://100.86.175.109:8770/bear-xmas/flythrough_v2.mp4 |
-| Flythrough v2 — 720p preview (17 MB, phone-friendly) | http://100.86.175.109:8770/bear-xmas/flythrough_v2_720p.mp4 |
-| Interactive splat viewer (3.57M splats) | http://100.86.175.109:8791/jobs/bear-xmas/deliver/index.html?url=scene_web.ply |
+| 🕹️ **Live 3D demo** — GitHub Pages (1.25M-splat light scene, runs in-browser) | https://raymondlo84.github.io/bear-xmas-3d/ |
+| ▶ Flythrough video (1080p master, YouTube) | _YouTube link coming — upload in progress_ |
 
-*Video links live on the reconstruction host's Tailscale network. Outside the
-tailnet, ask Raymond for a copy — the poster and QA images below still show
-exactly what the reconstruction looks like.*
+*The demo page runs the same depth-sorted viewer used for the flythrough
+capture, serving the 1.25M-splat phone-friendly scene (70 MB) so it loads
+anywhere; the 3.57M-splat master stays on the reconstruction host.*
 
 ## What's in the box
 
@@ -30,6 +29,7 @@ exactly what the reconstruction looks like.*
   viewer + 333 scene cameras + a one-hunk patch making the worker's sort-skip
   guard translation-aware (the stock guard is rotation-only — see
   REPLICATE.md §5).
+- `docs/` — the live demo page (GitHub Pages): stock viewer + light 1.25M-splat scene.
 - `qa/` — evidence images: 3-way source|cupy|webgl comparison at the bear pose
   and z-buffered bear renders from the drift check.
 - `JOB.md` — the full job manifest: every stage, every gate, every number.

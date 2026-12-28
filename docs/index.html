@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bear Xmas 3D — live demo</title>
+<meta name="description" content="An 83-second iPhone walkthrough of a Christmas display, reconstructed as a 3D Gaussian Splatting scene — live interactive demo + flythrough video.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0b0e14; color: #e8eaed;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; }
+  a { color: #7ab3ff; }
+  h1 { font-size: 1.9rem; margin: 18px 0 4px; }
+  h2 { font-size: 1.15rem; margin: 40px 0 10px; color: #c9d4e3; }
+  .sub { color: #9aa4b2; margin: 0 0 20px; }
+  .hero {
+    position: relative; border-radius: 14px; overflow: hidden;
+    border: 1px solid #1f2733; box-shadow: 0 8px 40px rgba(0,0,0,.5);
+  }
+  .hero img { width: 100%; display: block; }
+  .hero .cta {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(5,8,14,.35); text-decoration: none; transition: background .15s;
+  }
+  .hero .cta:hover { background: rgba(5,8,14,.15); }
+  .hero .cta span {
+    background: #2f81f7; color: #fff; font-weight: 600; font-size: 1.05rem;
+    padding: 14px 26px; border-radius: 999px; box-shadow: 0 4px 24px rgba(47,129,247,.45);
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+  .stat {
+    background: #11161f; border: 1px solid #1f2733; border-radius: 10px;
+    padding: 10px 16px; font-size: .9rem; color: #c9d4e3;
+  }
+  .stat b { color: #fff; font-size: 1.05rem; }
+  .video-slot {
+    border: 1px dashed #2c3a4d; border-radius: 14px; padding: 28px;
+    text-align: center; color: #9aa4b2; background: #0e131b;
+  }
+  .video-slot img { max-width: 100%; border-radius: 10px; margin-bottom: 14px; opacity: .85; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  figure { margin: 0; background: #11161f; border: 1px solid #1f2733; border-radius: 12px; padding: 12px; }
+  figure img { width: 100%; border-radius: 8px; display: block; }
+  figcaption { font-size: .85rem; color: #9aa4b2; margin-top: 10px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid #1f2733; font-size: .85rem; color: #7d8590; }
+  code { background: #161d29; padding: 2px 6px; border-radius: 6px; font-size: .85em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🐻 Bear Xmas 3D</h1>
+  <p class="sub">
+    An 83-second handheld iPhone walkthrough of an indoor Christmas display, reconstructed
+    end-to-end as a 3D Gaussian Splatting scene — camera trajectory, dense point cloud,
+    3.57M trained splats, and a flythrough captured headlessly from the live viewer itself.
+  </p>
+
+  <div class="hero">
+    <img src="poster.jpg" alt="Flythrough poster frame — the nutcracker bear at t=30s">
+    <a class="cta" href="viewer.html"><span>▶ &nbsp;Launch the live 3D demo</span></a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>333/333</b> frames registered</div>
+    <div class="stat"><b>3,570,325</b> splats trained</div>
+    <div class="stat"><b>8.7 min</b> capture time (vs 2h20m blend-renderer)</div>
+    <div class="stat"><b>6/6</b> rigid ground-truth checks passed</div>
+  </div>
+
+  <h2>▶ Flythrough video</h2>
+  <div class="video-slot" id="yt-slot">
+    <img src="poster.jpg" alt="Flythrough poster">
+    <div><b>1080p flythrough — YouTube upload in progress.</b></div>
+    <div style="margin-top:6px">83.25s · 1920×1080 · 24fps · captured from the WebGL viewer (depth-sorted, viewer-quality sharpness).</div>
+  </div>
+
+  <h2>Quality evidence</h2>
+  <div class="grid">
+    <figure>
+      <img src="three_way.png" alt="3-way comparison: source video, cupy renderer v1, headless WebGL v2">
+      <figcaption>
+        3-way QA at the bear pose — source video | blend-renderer v1 | headless-WebGL v2.
+        Verdict: <b>WEBGL_BETTER</b> (crisp fur, hat monogram, drum studs vs ghosted smudges).
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="bear_drift.png" alt="Z-buffered render of the bear at t=30s from the drift check">
+      <figcaption>
+        The bear is the ground truth: static, rigid, known shape. World position stable across
+        6 views / 73s (max shift ratio 0.18, zero ghost frames) → no trajectory drift.
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>Replicate it</h2>
+  <p>
+    Full pipeline from a video URL: <a href="https://github.com/raymondlo84/bear-xmas-3d/blob/main/REPLICATE.md">REPLICATE.md</a> ·
+    artifact lineage &amp; md5s: <a href="https://github.com/raymondlo84/bear-xmas-3d/blob/main/VERSIONS.md">VERSIONS.md</a> ·
+    complete job manifest: <a href="https://github.com/raymondlo84/bear-xmas-3d/blob/main/JOB.md">JOB.md</a> ·
+    toolkit repos: <a href="https://github.com/raymondlo84/video-to-3d-slam">video-to-3d-slam</a>,
+    <a href="https://github.com/raymondlo84/video-to-3dgs">video-to-3dgs</a>
+  </p>
+
+  <footer>
+    Demo scene: 1.25M-splat light export (70 MB) served straight from this repo — the same
+    antimatter15 WebGL viewer used for the flythrough capture, with a translation-aware
+    sort-skip patch. The 3.57M-splat master lives on the reconstruction host.
+    Viewer by Kevin Kwok (<a href="https://twitter.com/antimatter15">@antimatter15</a>,
+    <a href="https://github.com/antimatter15/splat">source</a>).
+    Reconstructed with COLMAP 3.11.1 + Brush 3DGS on an NVIDIA GB10.
+  </footer>
+
+</div>
+</body>
+</html>
