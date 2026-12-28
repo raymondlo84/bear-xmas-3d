@@ -777,39 +777,53 @@ async function main() {
     } else {
         // Default: full 3.57M-splat master, served as 3 in-repo chunks
         // (GitHub Pages caps single files at 100MB; release assets lack CORS
-        // headers). Fetch same-origin, concatenate, re-stream as one Blob so
-        // the downstream pipeline is unchanged.
+        // headers). SEQUENTIAL pull-based streaming into the stock
+        // grow-on-demand buffer: peak memory stays ~1x the file size.
+        // (An earlier version buffered all 3 chunks + merged copy + Blob
+        // re-stream — ~800MB peak — which iOS Safari killed mid-load with
+        // NotReadableError on phones.)
         const CHUNKS = [
             "scene_web.ply.000",
             "scene_web.ply.001",
             "scene_web.ply.002",
         ];
-        const parts = await Promise.all(
-            CHUNKS.map((u) =>
-                fetch(new URL(u, location.href), { credentials: "omit" }).then(
-                    (r) => {
-                        if (r.status != 200)
-                            throw new Error(r.status + " Unable to load " + u);
-                        return r.arrayBuffer();
-                    },
-                ),
-            ),
-        );
-        const total = parts.reduce((s, b) => s + b.byteLength, 0);
-        const merged = new Uint8Array(total);
-        let off = 0;
-        for (const b of parts) {
-            merged.set(new Uint8Array(b), off);
-            off += b.byteLength;
-        }
+        const TOTAL = 199938703; // scene-v1 chunk set total; update if chunks change
+        let ci = 0;
+        let curReader = null;
         req = {
             status: 200,
-            url: "scene_web.ply (" + CHUNKS.length + " chunks)",
+            url: "scene_web.ply (3 chunks, streamed)",
             headers: {
                 get: (h) =>
-                    h.toLowerCase() === "content-length" ? String(total) : null,
+                    h.toLowerCase() === "content-length" ? String(TOTAL) : null,
             },
-            body: new Blob([merged]).stream(),
+            body: new ReadableStream({
+                async pull(controller) {
+                    while (!curReader) {
+                        if (ci >= CHUNKS.length) {
+                            controller.close();
+                            return;
+                        }
+                        const u = CHUNKS[ci++];
+                        const r = await fetch(new URL(u, location.href), {
+                            credentials: "omit",
+                        });
+                        if (r.status != 200) {
+                            controller.error(
+                                new Error(r.status + " Unable to load " + u),
+                            );
+                            return;
+                        }
+                        curReader = r.body.getReader();
+                    }
+                    const { done, value } = await curReader.read();
+                    if (done) {
+                        curReader = null; // next pull() opens the next chunk
+                        return;
+                    }
+                    controller.enqueue(value);
+                },
+            }),
         };
         console.log(req);
     }
