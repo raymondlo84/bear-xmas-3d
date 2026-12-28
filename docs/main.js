@@ -763,17 +763,56 @@ async function main() {
         viewMatrix = JSON.parse(decodeURIComponent(location.hash.slice(1)));
         carousel = false;
     } catch (err) {}
-    const url = new URL(
-        params.get("url") || "https://github.com/raymondlo84/bear-xmas-3d/releases/download/scene-v1/scene_web.ply",
-        location.href,
-    );
-    const req = await fetch(url, {
-        mode: "cors", // no-cors, *cors, same-origin
-        credentials: "omit", // include, *same-origin, omit
-    });
-    console.log(req);
-    if (req.status != 200)
-        throw new Error(req.status + " Unable to load " + req.url);
+    const explicitUrl = params.get("url");
+    let req;
+    if (explicitUrl) {
+        const url = new URL(explicitUrl, location.href);
+        req = await fetch(url, {
+            mode: "cors", // no-cors, *cors, same-origin
+            credentials: "omit", // include, *same-origin, omit
+        });
+        console.log(req);
+        if (req.status != 200)
+            throw new Error(req.status + " Unable to load " + req.url);
+    } else {
+        // Default: full 3.57M-splat master, served as 3 in-repo chunks
+        // (GitHub Pages caps single files at 100MB; release assets lack CORS
+        // headers). Fetch same-origin, concatenate, re-stream as one Blob so
+        // the downstream pipeline is unchanged.
+        const CHUNKS = [
+            "scene_web.ply.000",
+            "scene_web.ply.001",
+            "scene_web.ply.002",
+        ];
+        const parts = await Promise.all(
+            CHUNKS.map((u) =>
+                fetch(new URL(u, location.href), { credentials: "omit" }).then(
+                    (r) => {
+                        if (r.status != 200)
+                            throw new Error(r.status + " Unable to load " + u);
+                        return r.arrayBuffer();
+                    },
+                ),
+            ),
+        );
+        const total = parts.reduce((s, b) => s + b.byteLength, 0);
+        const merged = new Uint8Array(total);
+        let off = 0;
+        for (const b of parts) {
+            merged.set(new Uint8Array(b), off);
+            off += b.byteLength;
+        }
+        req = {
+            status: 200,
+            url: "scene_web.ply (" + CHUNKS.length + " chunks)",
+            headers: {
+                get: (h) =>
+                    h.toLowerCase() === "content-length" ? String(total) : null,
+            },
+            body: new Blob([merged]).stream(),
+        };
+        console.log(req);
+    }
 
     const rowLength = 3 * 4 + 3 * 4 + 4 + 4;
     const reader = req.body.getReader();
