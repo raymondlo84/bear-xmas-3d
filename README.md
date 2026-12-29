@@ -13,7 +13,7 @@ headlessly from that same viewer.
 | Artifact | Link |
 |---|---|
 | 🕹️ **Live 3D demo** — GitHub Pages (full 3.57M-splat scene by default, runs in-browser) | https://raymondlo84.github.io/bear-xmas-3d/ |
-| ▶ Flythrough video (1080p master, YouTube) | _YouTube link coming — upload in progress_ |
+| ▶ Flythrough video (1080p) | [youtu.be/glmSM51H6oc](https://youtu.be/glmSM51H6oc) — unlisted |
 
 *The demo page runs the same depth-sorted viewer used for the flythrough
 capture, loading the full 3.57M-splat master (200 MB, served as 3 in-repo
