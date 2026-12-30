@@ -13,6 +13,7 @@ serves, and every trap hit while building it — **read this before touching `do
 | Viewer logic | `docs/main.js?v=N` | stock + chunk-streaming loader + flythrough controls |
 | Default scene | `docs/scene_web.ply.000..002` | full 3.57M-splat master (199,938,703 B) split in 3 |
 | Fast fallback | `docs/scene_web_1250000.ply` | light 1.25M-splat scene (70 MB) via `?url=` |
+| Second scene | `docs/scene_bellagio.ply.000..002` + `cameras_bellagio.js` | Bellagio atrium display (IMG_4814): 3,609,036 splats / 202,106,520 B in 3 chunks, md5 `b500ebecbd3eee22ae9c797d99a82f49`; via `viewer.html?scene=bellagio` — same 56B Brush layout, SCENE_CFG in main.js, scene-aware cameras via the viewer.html document.write snippet |
 | Single-file master | release `scene-v1` | 200 MB PLY for curl/wget — **not** for browser fetch |
 
 Default-scene load path: `main.js` fetches the 3 chunks **sequentially** through a
@@ -23,6 +24,7 @@ memory ≈ 1× file size. With `?url=` set, it falls back to the stock single-fe
 
 | Commit | Change |
 |---|---|
+| `b9b2ac2` | Bellagio atrium scene bundled as `?scene=bellagio`: 3-chunk 56B PLY set (header-driven parser unchanged), SCENE_CFG in main.js, scene-aware cameras via viewer.html document.write snippet, landing-page link; `?v=5` |
 | `0259756` | Play/Reset flythrough controls ported from video-to-3dgs (`lerpCamera` interpolation, FLY_SPEED=9 → ~37 s for 333 views, loops; any manual input pauses); `?v=4` |
 | `7585d2b` | Always-terminate pull shape for the chunk stream (chunk boundaries `continue` inside the same pull call); `?v=3` |
 | `1f06cb8` | Sequential streaming loader replaces Blob-concat — iOS Safari memory-kill fix; `?v=2` |

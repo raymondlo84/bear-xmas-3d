@@ -13,6 +13,7 @@ headlessly from that same viewer.
 | Artifact | Link |
 |---|---|
 | 🕹️ **Live 3D demo** — GitHub Pages (full 3.57M-splat scene by default, runs in-browser) | https://raymondlo84.github.io/bear-xmas-3d/ |
+| 🎄 **Second scene** — Bellagio atrium Christmas display (3.61M splats, 4K-native, ultra-wide FOV) | https://raymondlo84.github.io/bear-xmas-3d/viewer.html?scene=bellagio |
 | ▶ Flythrough video (1080p) | [youtu.be/glmSM51H6oc](https://youtu.be/glmSM51H6oc) — unlisted |
 
 *The demo page runs the same depth-sorted viewer used for the flythrough
