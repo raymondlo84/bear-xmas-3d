@@ -813,17 +813,28 @@ async function main() {
         // (An earlier version buffered all 3 chunks + merged copy + Blob
         // re-stream — ~800MB peak — which iOS Safari killed mid-load with
         // NotReadableError on phones.)
-        const CHUNKS = [
-            "scene_web.ply.000",
-            "scene_web.ply.001",
-            "scene_web.ply.002",
-        ];
-        const TOTAL = 199938703; // scene-v1 chunk set total; update if chunks change
+        // ?scene=bellagio switches to the bellagio chunk set — same 56B Brush
+        // PLY layout + header-driven parser, so nothing else in the loader
+        // changes. The cameras file is picked by the inline snippet in
+        // viewer.html (cameras.js vs cameras_bellagio.js).
+        const SCENE_CFG = params.get("scene") === "bellagio"
+            ? {
+                chunks: ["scene_bellagio.ply.000", "scene_bellagio.ply.001", "scene_bellagio.ply.002"],
+                total: 202106520, // md5 b500ebecbd3eee22ae9c797d99a82f49 (3,609,036 splats)
+                label: "scene_bellagio.ply (3 chunks, streamed)",
+            }
+            : {
+                chunks: ["scene_web.ply.000", "scene_web.ply.001", "scene_web.ply.002"],
+                total: 199938703, // scene-v1 chunk set total; update if chunks change
+                label: "scene_web.ply (3 chunks, streamed)",
+            };
+        const CHUNKS = SCENE_CFG.chunks;
+        const TOTAL = SCENE_CFG.total;
         let ci = 0;
         let curReader = null;
         req = {
             status: 200,
-            url: "scene_web.ply (3 chunks, streamed)",
+            url: SCENE_CFG.label,
             headers: {
                 get: (h) =>
                     h.toLowerCase() === "content-length" ? String(TOTAL) : null,

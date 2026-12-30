@@ -234,7 +234,7 @@
 			<h3 class="nohf">WebGL 3D Gaussian Splat Viewer</h3>
 			<p>
 				<small class="nohf">
-					Scene: <b>Bear Xmas 3D</b> — 83s iPhone walkthrough → 3.57M-splat reconstruction (full scene by default; ?url=scene_web_1250000.ply for the 70 MB light version).
+					Scene: <b>Bear Xmas 3D</b> — 83s iPhone walkthrough → 3.57M-splat reconstruction (full scene by default; ?url=scene_web_1250000.ply for the 70 MB light version). <b>?scene=bellagio</b> — Bellagio atrium Christmas display → 3.61M-splat 4K reconstruction.
 				</small>
 			</p>
 			<p>
@@ -322,7 +322,16 @@ other
 		<div id="caminfo">
 			<span id="camid"></span>
 		</div>
-		<script src="cameras.js"></script>
-		<script src="main.js?v=4"></script>
+		<script>
+			// Scene-aware cameras: ?scene=bellagio loads cameras_bellagio.js
+			// (333 poses, focal 1493.334 @3840x2160 — the capture's true
+			// ultra-wide FOV); default is the bear scene (focal 834.824).
+			// document.write keeps this synchronous so main.js (next tag)
+			// sees window.SCENE_CAMERAS.
+			document.write('<script src="' +
+				(new URLSearchParams(location.search).get("scene") === "bellagio"
+					? "cameras_bellagio.js" : "cameras.js") + '"><\/script>');
+		</script>
+		<script src="main.js?v=5"></script>
 	</body>
 </html>
